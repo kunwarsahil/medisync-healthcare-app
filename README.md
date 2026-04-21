@@ -152,11 +152,29 @@ From here, you can authenticate via the `Authorize` button using any demo creden
 ## 📦 Sharing the Project
 
 When sharing via ZIP file:
-- Include the `backend/healthcare.db` file so all seeded doctors, patients, and appointments are preserved
-- The recipient only needs to run `setupdev.bat` (to reinstall `venv` and `node_modules`) then `runapplication.bat`
-- All existing data and demo accounts will work immediately
+- Include the `backend/healthcare.db` file so all seeded data is preserved
+- The recipient only needs to run `setupdev.bat` then `runapplication.bat`
 
-> **Tip:** Exclude `backend/venv` and `frontend/node_modules` from the ZIP to keep file size small — they are recreated by `setupdev.bat`.
+---
+
+## ☁️ Cloud Deployment
+
+The repository is pre-configured and ready to be deployed to the cloud!
+
+### 🟢 Backend (Render)
+1. Log into [Render](https://render.com) and click **Create → Blueprint**.
+2. Connect this GitHub repository.
+3. Render will automatically detect the `render.yaml` file natively.
+4. Render will gracefully spin up a free PostgreSQL database, install the Python backend, migrate Alembic, and seed the default accounts!
+
+### 🔺 Frontend (Vercel)
+1. Log into [Vercel](https://vercel.com) and click **Add New → Project**.
+2. Import this GitHub repository.
+3. Open **Framework Preset** and select **Create React App**.
+4. Open **Root Directory** and click **Edit** → select `frontend`.
+5. Under **Environment Variables**, add:
+   - `REACT_APP_API_URL` = `<YOUR_RENDER_BACKEND_URL>`
+6. Click **Deploy**. Vercel will build React and safely serve the UI using the pre-configured `vercel.json` fallback routing.
 
 ---
 
